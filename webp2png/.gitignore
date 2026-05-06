@@ -1,0 +1,5 @@
+node_modules/
+release/
+# 勿忽略 build/：electron-builder 的 extraResources 若指向被 gitignore 的路径，
+# 打包时不会拷贝，安装后会出现 Cannot GET /
+.DS_Store

@@ -1,0 +1,57 @@
+{
+  "name": "webp2png",
+  "version": "1.0.0",
+  "description": "WebP batch converter (Electron shell + Express + sharp)",
+  "author": "",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "electron:dev": "node scripts/free-port-3001.mjs && concurrently -k \"npm run dev:server\" \"npm run dev:client\" \"wait-on -t 120000 -v http://127.0.0.1:5173 tcp:127.0.0.1:3001 && npx electron .\"",
+    "build:client": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "prepare:electron": "node scripts/prepare-electron.mjs",
+    "electron:pack": "npm run build:client && npm run build:server && npm run prepare:electron && electron-builder"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "concurrently": "^9.1.2",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.webp2png.desktop",
+    "productName": "WebP2PNG",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/resources/server",
+        "to": "server"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
